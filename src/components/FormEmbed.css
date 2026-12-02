@@ -1,0 +1,24 @@
+.form-embed {
+  margin-top: 2rem;
+}
+
+.form-embed__frame {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
