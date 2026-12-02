@@ -1,8 +1,6 @@
 ---
-title: Contact
-nav_order: 2
-show_in_nav: true
-show_contact_form: true
+title: Intro
+order: 0
 layout: "1"
 column_1: |-
   ## Get in touch

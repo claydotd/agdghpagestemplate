@@ -1,5 +1,6 @@
 siteName: Your Site Name
 brandLabel: agdTemplate
+brandDivider: "|"
 brandTagline: Tagline
 registrationLabel: Registration
 formTitle: Contact us
@@ -10,7 +11,3 @@ footer:
   links:
     - label: Contact
       href: /contact
-  showCredit: true
-  creditPrefix: Site by
-  creditLabel: Analogue Gone Digital
-  creditHref: https://analoguegonedigital.co.uk

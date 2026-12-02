@@ -1,6 +1,6 @@
 # AGD GitHub Pages Template
 
-Starter for Analogue Gone Digital client sites hosted on **GitHub Pages**, with **Decap CMS** (UI on [agdforms](https://agdforms.netlify.app)) for site settings, fixed pages (layout + three writing columns), and a blog collection. Contact forms are Netlify Forms embeds on agdforms.
+Starter for Analogue Gone Digital client sites hosted on **GitHub Pages**, with **Decap CMS** (UI on [agdforms](https://agdforms.netlify.app)) for site settings, per-page content block collections (layout + three writing columns), and a blog posts collection. Contact forms are Netlify Forms embeds on agdforms.
 
 Copy this folder, rename it, then follow the checklist below.
 
@@ -38,10 +38,9 @@ Live CMS (OAuth must complete on agdforms):
 
 **https://agdforms.netlify.app/agdghpagestemplate-cms/**
 
-- [ ] Edit **Site settings** and seed pages (Home / About / Contact / Blog)
-- [ ] On each page: pick a **Layout**, fill **Column 1–3** writing slots (unused slots are ignored for shorter layouts)
-- [ ] Enable **Show contact form** on any page that should embed the enquiry form
-- [ ] Add blog posts under **Blog** (folder collection)
+- [ ] Edit **Site settings** and **Page settings** (titles, nav, contact form toggles)
+- [ ] In each page collection (Home / About / Contact / Blog page): add content blocks — each has a **Layout** and **Column 1–3**
+- [ ] Add articles under **Blog posts**
 - [ ] After changing collections, sync config to agdforms:
 
 ```bash
@@ -50,7 +49,7 @@ cp public/admin/config.yml ../agdforms/agdghpagestemplate-cms/config.yml
 
 (`/admin` on the built site redirects to the agdforms CMS URL.)
 
-#### Page layouts
+#### Page layouts (per block)
 
 | Layout | Columns used |
 | --- | --- |
@@ -60,14 +59,19 @@ cp public/admin/config.yml ../agdforms/agdghpagestemplate-cms/config.yml
 | `2/3 1/3` | Column 1 wide, column 2 narrow |
 | `1/3 1/3 1/3` | Columns 1–3 equal thirds |
 
+Shorter layouts use writing slots from column 1 upward. Multiple blocks stack on the page in **Order**.
+
 #### Add a page (developer)
 
-Pages are a Decap **files** collection — owners cannot create new routes in the CMS.
+Owners can add **blocks** inside a page collection, but not new site routes. To add a page:
 
-1. Create `src/content/pages/<slug>.md` (copy an existing page’s frontmatter shape: `title`, `nav_order`, `show_in_nav`, `show_contact_form`, `layout`, `column_1`–`column_3`).
-2. Add a matching `files:` entry under `pages` in [`public/admin/config.yml`](public/admin/config.yml).
-3. Sync config to agdforms (command above).
-4. Route is `/<slug>` automatically (`home` stays `/`).
+1. Add a row in [`src/content/pages.yml`](src/content/pages.yml) (`slug`, `title`, `nav_order`, `show_in_nav`, `show_contact_form`).
+2. Create folder `src/content/<slug>/` and an optional seed block markdown file.
+3. Copy a folder-collection entry in [`public/admin/config.yml`](public/admin/config.yml) (same block fields as Home/About).
+4. Sync config to agdforms (command above).
+5. Route is `/<slug>` automatically (`home` stays `/`; `blog` uses the blog list route).
+
+Do not use `blogs` as a page slug — that folder is reserved for blog posts.
 
 ### 4. GitHub Pages
 
@@ -77,10 +81,10 @@ Pages are a Decap **files** collection — owners cannot create new routes in th
 ### 5. Smoke test
 
 - [ ] `npm install && npm run dev`
-- [ ] Public pages + column layouts + mobile nav
+- [ ] Public pages + multiple blocks + column layouts + mobile nav
 - [ ] `/blog` list and `/blog/<slug>` post
 - [ ] Contact page shows the embedded form (dev serves agdforms via `/__forms/…`)
-- [ ] After deploy: Decap login on agdforms, edit a page or post, confirm Pages rebuilds
+- [ ] After deploy: Decap login on agdforms, edit a block or post, confirm Pages rebuilds
 
 ## Local development
 
@@ -95,9 +99,10 @@ Requires the sibling [`agdforms`](../agdforms) repo for local form embeds (`vite
 
 | Piece | Role |
 | --- | --- |
-| `src/content/settings.yml` | Brand + footer (Decap **Settings**) |
-| `src/content/pages/*.md` | Fixed pages (layout + 3 writing columns) |
-| `src/content/blogs/*.md` | Blog posts (`create: true` folder collection) |
+| `src/content/settings.yml` | Brand + footer (Decap **Site settings**) |
+| `src/content/pages.yml` | Page registry — title, nav, form toggle |
+| `src/content/<slug>/*.md` | Content blocks for that page (Decap folder collection) |
+| `src/content/blogs/*.md` | Blog posts (Decap **Blog posts**) |
 | `src/siteSlug.ts` | Clone-time slug for CMS/form paths |
 | `public/admin/config.yml` | Canonical Decap config (mirror to agdforms) |
 | `agdforms/<slug>-cms/` | Hosted Decap UI (GitHub OAuth via Netlify) |
@@ -105,9 +110,9 @@ Requires the sibling [`agdforms`](../agdforms) repo for local form embeds (`vite
 
 Edits commit to **this** GitHub repo. The site build reads markdown/settings at compile time — no runtime CMS API.
 
-## Owner flow: edit a page or post
+## Owner flow: edit content
 
 1. Open the agdforms CMS link above and sign in with GitHub.
-2. **Pages** → open Home / About / Contact / Blog → set layout and column writing; save.
-3. **Blog** → **New Blog post** for articles (title, date, excerpt, body).
+2. Open a page collection (e.g. **Home**) → **New Home block** (or edit an existing one) → set order, layout, columns → save.
+3. **Blog posts** → **New Blog post** for articles.
 4. Decap commits to `main`; GitHub Actions deploys the updated site.

@@ -2,12 +2,14 @@
    BRAND TOKENS — edit this block when starting a new site
    --------------------------------------------------------------------------
    1. Swap the Google Fonts import (or self-host) to match --font-* below.
-   2. Replace palette swatches with your brand colours (new names + hex).
-   3. Set light / medium / dark theme tokens below (bg, text, buttons, …).
-   4. Site chrome defaults to the light theme — tweak those aliases if needed.
-   5. Keep public/embed/form.css in sync with brand colours for the contact iframe.
+   2. Set --font-brand for the header brand label (defaults to --font-display).
+   3. Replace palette swatches with your brand colours (new names + hex).
+   4. Set light / medium / dark theme tokens below (bg, text, buttons, …).
+   5. Site chrome defaults to the light theme — tweak those aliases if needed.
+   6. Keep public/embed/form.css in sync with brand colours for the contact iframe.
    Site name / brand / footer: src/content/settings.yml (Decap).
-   Page copy: src/content/pages/*.md (Decap files collection — layout + 3 columns).
+   Page registry: src/content/pages.yml (nav / form toggles).
+   Page blocks: src/content/<slug>/*.md (one Decap folder collection per page).
    Blog posts: src/content/blogs/*.md (Decap folder collection).
    ========================================================================== */
 
@@ -16,6 +18,7 @@
 :root {
   /* --- Fonts ------------------------------------------------------------- */
   --font-display: "Libre Baskerville", Georgia, serif;
+  --font-brand: var(--font-display);
   --font-body: "Inter", system-ui, sans-serif;
 
   /* --- Palette swatches (CMS colour picker) ------------------------------ */
@@ -171,6 +174,15 @@ code {
 
 .page {
   animation: page-in 420ms var(--ease-out);
+}
+
+.page-blocks {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.page-blocks__item .page-columns {
+  margin-bottom: 0;
 }
 
 .page-columns {

@@ -11,15 +11,12 @@ export type FooterSettings = {
   email: string
   registration: string
   links: FooterLink[]
-  showCredit: boolean
-  creditPrefix: string
-  creditLabel: string
-  creditHref: string
 }
 
 export type SiteSettings = {
   siteName: string
   brandLabel: string
+  brandDivider: string
   brandTagline: string
   registrationLabel: string
   formTitle: string
@@ -29,6 +26,7 @@ export type SiteSettings = {
 const defaults: SiteSettings = {
   siteName: 'Your Site Name',
   brandLabel: 'agdTemplate',
+  brandDivider: '|',
   brandTagline: 'Tagline',
   registrationLabel: 'Registration',
   formTitle: 'Contact us',
@@ -37,19 +35,11 @@ const defaults: SiteSettings = {
     email: '',
     registration: '',
     links: [],
-    showCredit: true,
-    creditPrefix: 'Site by',
-    creditLabel: 'Analogue Gone Digital',
-    creditHref: 'https://analoguegonedigital.co.uk',
   },
 }
 
 function asString(value: unknown, fallback: string): string {
   return typeof value === 'string' ? value : fallback
-}
-
-function asBoolean(value: unknown, fallback: boolean): boolean {
-  return typeof value === 'boolean' ? value : fallback
 }
 
 function normalizeLinks(value: unknown): FooterLink[] {
@@ -76,10 +66,6 @@ function normalizeFooter(value: unknown): FooterSettings {
     email: asString(raw.email, defaults.footer.email),
     registration: asString(raw.registration, defaults.footer.registration),
     links: normalizeLinks(raw.links),
-    showCredit: asBoolean(raw.showCredit, defaults.footer.showCredit),
-    creditPrefix: asString(raw.creditPrefix, defaults.footer.creditPrefix),
-    creditLabel: asString(raw.creditLabel, defaults.footer.creditLabel),
-    creditHref: asString(raw.creditHref, defaults.footer.creditHref),
   }
 }
 
@@ -89,6 +75,7 @@ function loadSettings(): SiteSettings {
   return {
     siteName: asString(parsed.siteName, defaults.siteName),
     brandLabel: asString(parsed.brandLabel, defaults.brandLabel),
+    brandDivider: asString(parsed.brandDivider, defaults.brandDivider),
     brandTagline: asString(parsed.brandTagline, defaults.brandTagline),
     registrationLabel: asString(
       parsed.registrationLabel,

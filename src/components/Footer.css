@@ -57,15 +57,15 @@
   transition: color var(--transition-standard);
 }
 
+.site-footer__link:hover {
+  color: var(--footer-link-hover);
+}
+
 .site-footer__credit {
   color: var(--footer-credit);
   text-decoration: none;
   width: fit-content;
   transition: color var(--transition-standard);
-}
-
-.site-footer__link:hover {
-  color: var(--footer-link-hover);
 }
 
 .site-footer__credit-link {

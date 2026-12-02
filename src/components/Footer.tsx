@@ -60,25 +60,17 @@ export default function Footer() {
               </a>
             ),
           )}
-          {footer.showCredit && footer.creditLabel.trim() ? (
-            <span className="site-footer__credit">
-              {footer.creditPrefix.trim()
-                ? `${footer.creditPrefix.trim()} `
-                : null}
-              {footer.creditHref.trim() ? (
-                <a
-                  className="site-footer__credit-link"
-                  href={footer.creditHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {footer.creditLabel}
-                </a>
-              ) : (
-                footer.creditLabel
-              )}
-            </span>
-          ) : null}
+          <span className="site-footer__credit">
+            Site by{' '}
+            <a
+              className="site-footer__credit-link"
+              href="https://analoguegonedigital.co.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Analogue Gone Digital
+            </a>
+          </span>
         </div>
       </div>
     </footer>

@@ -37,7 +37,10 @@ export default function Header() {
     <header className={`site-header${menuOpen ? ' is-menu-open' : ''}`}>
       <div className="site-header__inner">
         <NavLink to="/" className="site-header__brand" end>
-          {settings.brandLabel} | {settings.brandTagline}
+          {settings.brandLabel}
+          {settings.brandTagline
+            ? ` ${settings.brandDivider.trim() || '|'} ${settings.brandTagline}`
+            : null}
         </NavLink>
         <button
           type="button"

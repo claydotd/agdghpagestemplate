@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import FormEmbed from '../components/FormEmbed'
-import PageColumns from '../components/PageColumns'
+import PageBlocks from '../components/PageBlocks'
 import { getPage } from '../lib/pages'
 import { settings } from '../lib/settings'
 
@@ -28,7 +28,7 @@ export default function CmsPage({ slug: slugProp }: CmsPageProps) {
 
   return (
     <section className="page">
-      <PageColumns layout={page.layout} columns={page.columns} />
+      <PageBlocks blocks={page.blocks} />
       {page.showContactForm ? <FormEmbed title={settings.formTitle} /> : null}
     </section>
   )

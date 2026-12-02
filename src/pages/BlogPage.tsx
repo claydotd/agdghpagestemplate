@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import FormEmbed from '../components/FormEmbed'
-import PageColumns from '../components/PageColumns'
+import PageBlocks from '../components/PageBlocks'
 import { blogPosts } from '../lib/blog'
 import { getPage } from '../lib/pages'
 import { settings } from '../lib/settings'
@@ -18,14 +18,14 @@ export default function BlogPage() {
 
   return (
     <section className="page blog-page">
-      {page ? (
-        <PageColumns layout={page.layout} columns={page.columns} />
+      {page && page.blocks.length > 0 ? (
+        <PageBlocks blocks={page.blocks} />
       ) : (
         <h1>Blog</h1>
       )}
 
       {blogPosts.length === 0 ? (
-        <p className="blog-empty">No posts yet. Add one in the Blog collection.</p>
+        <p className="blog-empty">No posts yet. Add one in Blog posts.</p>
       ) : (
         <ul className="blog-list">
           {blogPosts.map((post) => (

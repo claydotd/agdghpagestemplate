@@ -1,0 +1,23 @@
+# Registered site pages (nav + form toggles). Content blocks live in
+# src/content/<slug>/*.md and each page is its own Decap folder collection.
+pages:
+  - slug: home
+    title: Home
+    nav_order: 0
+    show_in_nav: false
+    show_contact_form: false
+  - slug: about
+    title: About
+    nav_order: 1
+    show_in_nav: true
+    show_contact_form: false
+  - slug: contact
+    title: Contact
+    nav_order: 2
+    show_in_nav: true
+    show_contact_form: true
+  - slug: blog
+    title: Blog
+    nav_order: 3
+    show_in_nav: true
+    show_contact_form: false
