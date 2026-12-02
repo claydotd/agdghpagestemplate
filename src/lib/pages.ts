@@ -1,4 +1,6 @@
-import { splitMarkdown, type PageFrontmatter } from './markdown'
+import { type PageLayout } from './layouts'
+import { pageColumnsFromFrontmatter, splitMarkdown } from './markdown'
+import { getPostBySlug } from './blog'
 
 export type SitePage = {
   slug: string
@@ -6,9 +8,8 @@ export type SitePage = {
   navOrder: number
   showInNav: boolean
   showContactForm: boolean
-  showImage: boolean
-  image: string | null
-  body: string
+  layout: PageLayout
+  columns: [string, string, string]
   raw: string
 }
 
@@ -25,26 +26,27 @@ function slugFromPath(path: string): string {
 
 function toPage(slug: string, raw: string): SitePage {
   const { frontmatter, body } = splitMarkdown(raw)
-  const fm = frontmatter as PageFrontmatter
   const title =
-    typeof fm.title === 'string' && fm.title.trim()
-      ? fm.title.trim()
+    typeof frontmatter.title === 'string' && frontmatter.title.trim()
+      ? frontmatter.title.trim()
       : slug.charAt(0).toUpperCase() + slug.slice(1)
-  const image =
-    typeof fm.image === 'string' && fm.image.trim() ? fm.image.trim() : null
-  const showImage =
-    (typeof fm.show_image === 'boolean' ? fm.show_image : true) && !!image
+  const { layout, columns } = pageColumnsFromFrontmatter(frontmatter, body)
 
   return {
     slug,
     title,
-    navOrder: typeof fm.nav_order === 'number' ? fm.nav_order : 100,
-    showInNav: typeof fm.show_in_nav === 'boolean' ? fm.show_in_nav : false,
+    navOrder:
+      typeof frontmatter.nav_order === 'number' ? frontmatter.nav_order : 100,
+    showInNav:
+      typeof frontmatter.show_in_nav === 'boolean'
+        ? frontmatter.show_in_nav
+        : false,
     showContactForm:
-      typeof fm.show_contact_form === 'boolean' ? fm.show_contact_form : false,
-    showImage,
-    image,
-    body,
+      typeof frontmatter.show_contact_form === 'boolean'
+        ? frontmatter.show_contact_form
+        : false,
+    layout,
+    columns,
     raw,
   }
 }
@@ -74,6 +76,18 @@ export function titleForPath(pathname: string, siteName: string): string {
       ? `${home.title} | ${siteName}`
       : siteName
   }
+
+  if (cleaned === '/blog') {
+    const blog = getPage('blog')
+    return blog ? `${blog.title} | ${siteName}` : `Blog | ${siteName}`
+  }
+
+  if (cleaned.startsWith('/blog/')) {
+    const slug = cleaned.slice('/blog/'.length)
+    const post = getPostBySlug(slug)
+    return post ? `${post.title} | ${siteName}` : `Blog | ${siteName}`
+  }
+
   const slug = cleaned.replace(/^\//, '')
   const page = getPage(slug)
   return page ? `${page.title} | ${siteName}` : siteName

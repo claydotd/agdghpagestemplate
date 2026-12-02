@@ -1,12 +1,15 @@
 import { parse } from 'yaml'
+import { normalizeLayout, type PageLayout } from './layouts'
 
 export type PageFrontmatter = {
   title?: string
   nav_order?: number
   show_in_nav?: boolean
   show_contact_form?: boolean
-  show_image?: boolean
-  image?: string
+  layout?: PageLayout | string
+  column_1?: string
+  column_2?: string
+  column_3?: string
 }
 
 /**
@@ -33,26 +36,25 @@ export function markdownBody(raw: string): string {
   return splitMarkdown(raw).body
 }
 
-export function showInNav(raw: string, defaultValue: boolean): boolean {
-  const { frontmatter } = splitMarkdown(raw)
-  return typeof frontmatter.show_in_nav === 'boolean'
-    ? frontmatter.show_in_nav
-    : defaultValue
+export function asMarkdownSlot(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
 }
 
-/** Page photo from frontmatter: shown only when toggled on and a path is set. */
-export function pageImage(
-  raw: string,
-  defaultShow = true,
-): { show: boolean; src: string | null } {
-  const { frontmatter } = splitMarkdown(raw)
-  const src =
-    typeof frontmatter.image === 'string' && frontmatter.image.trim()
-      ? frontmatter.image.trim()
-      : null
-  const show =
-    (typeof frontmatter.show_image === 'boolean'
-      ? frontmatter.show_image
-      : defaultShow) && !!src
-  return { show, src }
+export function pageColumnsFromFrontmatter(
+  frontmatter: PageFrontmatter,
+  bodyFallback = '',
+): {
+  layout: PageLayout
+  columns: [string, string, string]
+} {
+  const column1 = asMarkdownSlot(frontmatter.column_1)
+  const column2 = asMarkdownSlot(frontmatter.column_2)
+  const column3 = asMarkdownSlot(frontmatter.column_3)
+  // Legacy pages that still use a markdown body land in column 1.
+  const first = column1 || bodyFallback
+
+  return {
+    layout: normalizeLayout(frontmatter.layout),
+    columns: [first, column2, column3],
+  }
 }

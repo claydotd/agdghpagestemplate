@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import FormEmbed from '../components/FormEmbed'
-import MarkdownContent from '../components/MarkdownContent'
-import { assetUrl } from '../lib/assetUrl'
+import PageColumns from '../components/PageColumns'
 import { getPage } from '../lib/pages'
 import { settings } from '../lib/settings'
 
@@ -29,21 +28,8 @@ export default function CmsPage({ slug: slugProp }: CmsPageProps) {
 
   return (
     <section className="page">
-      <div className={`page-layout${page.showImage ? ' page-layout--with-image' : ''}`}>
-        <div className="page-layout__content">
-          <MarkdownContent>{page.body}</MarkdownContent>
-          {page.showContactForm ? (
-            <FormEmbed title={settings.formTitle} />
-          ) : null}
-        </div>
-        {page.showImage && page.image ? (
-          <img
-            className="page-layout__image"
-            src={assetUrl(page.image)}
-            alt=""
-          />
-        ) : null}
-      </div>
+      <PageColumns layout={page.layout} columns={page.columns} />
+      {page.showContactForm ? <FormEmbed title={settings.formTitle} /> : null}
     </section>
   )
 }
